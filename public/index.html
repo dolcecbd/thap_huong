@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15120f">
+  <meta name="description" content="Không gian chùa online 3D — thắp hương, dâng hoa, thắp nến và gửi lời nguyện bình an.">
+  <title>An Nhiên — Chùa Online 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">蓮</span><span><b>AN NHIÊN</b><small>CHÙA ONLINE 3D</small></span></a>
+    <div class="top-status"><span class="live-dot"></span><span id="onlineCount">Đang kết nối...</span><i></i><span>Không gian cộng đồng</span></div>
+    <button class="sound-btn" id="soundBtn" title="Bật hoặc tắt âm thanh" aria-label="Bật tắt âm thanh">♫ <span>Âm thanh</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">✦ MỘT CHÚT TĨNH LẶNG GIỮA CUỘC SỐNG ✦</div>
+        <h1>Gửi lòng thành<br><em>theo làn hương</em></h1>
+        <p>Một không gian trực tuyến để tưởng nhớ, tri ân và gửi những lời nguyện lành đến người thân yêu.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" id="enterBtn">Bước vào chính điện <span>↗</span></button>
+          <span class="micro-copy">Không cần tài khoản · Miễn phí</span>
+        </div>
+      </div>
+      <div class="hero-ornament">☸</div>
+    </section>
+
+
+    <section class="memorial-section" id="memorial">
+      <div class="section-heading">
+        <div><span class="eyebrow">KHÔNG GIAN TƯỞNG NIỆM</span><h2>Bàn thờ <em>thành kính</em></h2></div>
+        <p class="heading-note">Một nơi để gửi nén hương lòng,<br>nhớ về người thương yêu.</p>
+      </div>
+      <div class="memorial-photo-wrap">
+        <img class="memorial-photo" src="/assets/Background.png" alt="Không gian bàn thờ tưởng niệm với hoa trắng và vàng, nến và di ảnh">
+        <div class="memorial-photo-caption">
+          <span>✦</span>
+          <p>Thành kính tưởng nhớ</p>
+          <small>Nguyện mong người đã khuất an yên, người ở lại giữ trọn yêu thương.</small>
+          <button class="btn btn-gold" type="button" onclick="document.getElementById('offerings').scrollIntoView({behavior:'smooth'})">Dâng nén hương <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="temple-section" id="temple">
+      <div class="section-heading">
+        <div><span class="eyebrow">KHÔNG GIAN THIỀN TỊNH</span><h2>Chính điện <em>An Nhiên</em></h2></div>
+        <div class="view-controls">
+          <button class="icon-btn" id="resetView" title="Đặt lại góc nhìn">⌖</button>
+          <button class="icon-btn" id="zoomIn" title="Phóng to">＋</button>
+          <button class="icon-btn" id="zoomOut" title="Thu nhỏ">－</button>
+          <span class="drag-hint">Kéo để xoay · Cuộn để zoom</span>
+        </div>
+      </div>
+      <div class="scene-shell">
+        <div id="scene"></div>
+        <div class="scene-vignette"></div>
+        <div class="scene-label"><span class="live-dot"></span> KHÔNG GIAN 3D TƯƠNG TÁC</div>
+        <div class="scene-bottom-note">AN NHIÊN · TÂM AN VẠN SỰ AN</div>
+        <div class="scene-loading" id="sceneLoading"><div class="loader"></div><span>Đang dựng không gian tĩnh lặng...</span></div>
+        <div class="scene-error" id="sceneError" hidden>Không tải được cảnh 3D. Hãy kiểm tra kết nối mạng hoặc dùng trình duyệt hỗ trợ WebGL.</div>
+      </div>
+      <div class="scene-caption"><span>✦</span> Chạm và kéo để khám phá chính điện. Các lễ vật bạn dâng sẽ xuất hiện trong không gian chung. <span>✦</span></div>
+    </section>
+
+    <section class="offerings-section" id="offerings">
+      <div class="section-heading">
+        <div><span class="eyebrow">GỬI MỘT ĐIỀU LÀNH</span><h2>Dâng lễ & gửi nguyện</h2></div>
+        <p class="heading-note">Mỗi hành động là một lời nhắc<br>về lòng biết ơn và sự bình an.</p>
+      </div>
+      <div class="offering-grid">
+        <article class="offering-card">
+          <div class="card-icon incense-icon">♨</div><h3>Thắp hương</h3><p>Dâng nén hương lòng, gửi lời tưởng nhớ.</p>
+          <div class="choice-row"><button class="choice active" data-count="1">1 nén</button><button class="choice" data-count="3">3 nén</button></div>
+          <button class="btn btn-outline action-btn" data-action="incense">Dâng hương <span>→</span></button>
+        </article>
+        <article class="offering-card">
+          <div class="card-icon flower-icon">✿</div><h3>Dâng hoa</h3><p>Gửi sắc hoa thanh khiết và lòng thành.</p>
+          <div class="choice-row"><span class="choice-note">Một đóa tâm thành</span></div>
+          <button class="btn btn-outline action-btn" data-action="flower">Dâng hoa <span>→</span></button>
+        </article>
+        <article class="offering-card">
+          <div class="card-icon candle-icon">♨</div><h3>Thắp nến</h3><p>Thắp lên một ánh sáng của hy vọng.</p>
+          <div class="choice-row"><span class="choice-note">Nguyện điều an lành</span></div>
+          <button class="btn btn-outline action-btn" data-action="candle">Thắp nến <span>→</span></button>
+        </article>
+        <article class="offering-card prayer-card">
+          <div class="card-icon prayer-icon">☸</div><h3>Gửi lời nguyện</h3><p>Viết điều bạn muốn gửi gắm đến cuộc đời.</p>
+          <button class="btn btn-outline" id="writePrayer">Viết lời nguyện <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="community-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">KẾT NỐI BẰNG LÒNG TỪ</span><h2>Lời nguyện cộng đồng</h2></div>
+        <span class="community-live"><span class="live-dot"></span> Cập nhật trực tiếp</span>
+      </div>
+      <div class="community-layout">
+        <div class="prayer-form panel">
+          <div class="form-top"><span class="form-symbol">❀</span><div><h3>Gửi lời nguyện của bạn</h3><p>Lời nguyện sẽ được chia sẻ trong không gian cộng đồng.</p></div></div>
+          <form id="prayerForm">
+            <label for="visitorName">Tên hiển thị <small>(có thể dùng biệt danh)</small></label>
+            <input id="visitorName" maxlength="32" placeholder="Ví dụ: Một người hữu duyên" autocomplete="nickname">
+            <label for="dedication">Dâng lời tưởng nhớ <small>(không bắt buộc)</small></label>
+            <input id="dedication" maxlength="80" placeholder="Ông bà, cha mẹ, người thân...">
+            <label for="prayerMessage">Lời nguyện <small>(tối đa 240 ký tự)</small></label>
+            <textarea id="prayerMessage" maxlength="240" rows="4" placeholder="Nguyện cho gia đình bình an, mọi người mạnh khỏe..."></textarea>
+            <div class="form-footer"><span id="charCount">0/240</span><button class="btn btn-gold" type="submit">Gửi lời nguyện <span>→</span></button></div>
+          </form>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+        <div class="community-feed panel">
+          <div class="feed-heading"><div><h3>Những lời gửi gắm</h3><p id="feedCount">Đang tải lời nguyện...</p></div><span class="feed-flower">✿</span></div>
+          <div id="feedList" class="feed-list"><div class="empty-state">Đang đón những lời nguyện đầu tiên...</div></div>
+          <div class="feed-foot">Xin giữ sự tôn trọng và riêng tư cho mọi người.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-symbol">☸</div><p>Nguyện đem lòng thành kính</p><h2>Gửi đến muôn phương</h2><span>✦</span>
+      <small>Không gian tưởng niệm trực tuyến mang tính biểu trưng.<br>Hãy luôn tôn trọng niềm tin và thực hành tâm linh riêng của mỗi người.</small>
+    </section>
+  </main>
+
+  <footer><span>AN NHIÊN · CHÙA ONLINE 3D</span><span>Được tạo nên từ mong muốn lan tỏa sự bình an.</span></footer>
+
+  <dialog id="offeringDialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="modal-x" aria-label="Đóng">×</button></form>
+    <div class="modal-symbol" id="modalSymbol">♨</div>
+    <span class="eyebrow">MỘT CHÚT LÒNG THÀNH</span>
+    <h2 id="modalTitle">Dâng hương</h2>
+    <p id="modalDescription">Hãy dành một khoảnh khắc tĩnh lặng.</p>
+    <label for="offeringName">Tên hiển thị</label><input id="offeringName" maxlength="32" placeholder="Một người hữu duyên">
+    <label for="offeringDedication">Dâng lễ tưởng nhớ (không bắt buộc)</label><input id="offeringDedication" maxlength="80" placeholder="Người thân, gia tiên...">
+    <button class="btn btn-gold modal-submit" id="confirmOffering">Thành tâm dâng lễ</button>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
